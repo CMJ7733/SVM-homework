@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mkl-svm-vision"
+version = "0.1.0"
+description = "Weak MKL multiclass SVM pipeline for FER2013 facial expression classification."
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+  "joblib>=1.3",
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "opencv-python>=4.8",
+  "pandas>=2.1",
+  "pillow>=10.0",
+  "PyYAML>=6.0",
+  "scikit-learn>=1.4",
+  "scipy>=1.11",
+  "seaborn>=0.13",
+  "torch>=2.2",
+  "torchvision>=0.17",
+]
+
+[project.optional-dependencies]
+detector = [
+  "ultralytics>=8.2",
+]
+
+[project.scripts]
+prepare_data = "mkl_svm_vision.pipelines.prepare_data:main"
+extract_features = "mkl_svm_vision.pipelines.extract_features:main"
+train_mkl_svm = "mkl_svm_vision.pipelines.train_mkl_svm:main"
+evaluate_model = "mkl_svm_vision.pipelines.evaluate_model:main"
+predict_image = "mkl_svm_vision.pipelines.predict_image:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
